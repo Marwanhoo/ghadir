@@ -75,11 +75,11 @@ export function PhoneField({ id, locale, labels, error }: { id: string; locale: 
     <div
       dir="ltr"
       className={cn(
-        "flex items-center border-b transition-colors duration-300 focus-within:border-accent",
-        error ? "border-danger" : "border-line-strong",
+        "flex h-[3.4rem] items-center rounded-[calc(var(--r-card)*0.5)] bg-surface px-3 transition-shadow duration-300",
+        error ? "shadow-[inset_0_0_0_2px_var(--danger)]" : "shadow-[inset_0_0_0_1px_var(--line-strong)] focus-within:shadow-[inset_0_0_0_2px_var(--accent)]",
       )}
     >
-      <div className="relative -ms-1.5 me-1.5 flex shrink-0 items-center gap-1.5 rounded-md px-1.5 py-2 text-ink has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-accent">
+      <div className="relative me-1.5 flex shrink-0 items-center gap-1.5 rounded-md px-1.5 py-2 font-medium text-ink has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-accent">
         <span aria-hidden className="text-[1.2rem] leading-none">
           {flagOf(iso)}
         </span>
@@ -127,7 +127,7 @@ export function PhoneField({ id, locale, labels, error }: { id: string; locale: 
         placeholder={iso === DEFAULT_COUNTRY ? "50 123 4567" : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="min-w-0 flex-1 bg-transparent pb-[0.8rem] ps-3 pt-[0.9rem] text-ink placeholder:text-muted/75 focus:outline-none"
+        className="h-full min-w-0 flex-1 bg-transparent ps-3 text-ink placeholder:text-muted/75 focus:outline-none"
       />
       <input type="hidden" name="phone" value={composePhone(iso, national)} />
     </div>

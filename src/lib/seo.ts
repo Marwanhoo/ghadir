@@ -59,7 +59,7 @@ export function organizationJsonLd(locale: Locale, description: string) {
     email: site.email,
     telephone: site.phone,
     inLanguage: locale,
-    areaServed: ["AE", "SA", "QA", "KW", "BH", "OM", "EG", "IN", "GB"],
+    areaServed: ["AE"],
     address: [
       {
         "@type": "PostalAddress",
@@ -80,7 +80,7 @@ export function organizationJsonLd(locale: Locale, description: string) {
       telephone: site.phone,
       email: site.email,
       contactType: "customer service",
-      availableLanguage: ["English", "Arabic"],
+      availableLanguage: ["English", "Arabic", "French"],
     },
   };
 }

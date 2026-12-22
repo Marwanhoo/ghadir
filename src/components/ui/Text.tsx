@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn, splitAccent } from "@/lib/utils";
 
-/** Renders "… *accent* …" with the accent phrase in the brand accent style. */
+/** Renders "… *accent* …" with the accent phrase in the identity's accent style. */
 export function Accent({ text }: { text: string }) {
   return (
     <>
@@ -24,13 +24,12 @@ type SplitProps = {
    *  "enter": animates on page load (after the intro), staged by `delay` ms. */
   mode?: "reveal" | "enter";
   delay?: number;
-  startIndex?: number;
 };
 
 /** Splits copy into masked words so each can rise into place. Whole words only — Arabic stays joined. */
-export function SplitWords({ text, mode = "reveal", delay = 0, startIndex = 0 }: SplitProps) {
+export function SplitWords({ text, mode = "reveal", delay = 0 }: SplitProps) {
   const out: ReactNode[] = [];
-  let i = startIndex;
+  let i = 0;
   splitAccent(text).forEach((seg, s) => {
     seg.text.split(/(\s+)/).forEach((token, t) => {
       if (!token) return;
@@ -60,12 +59,11 @@ export function SplitWords({ text, mode = "reveal", delay = 0, startIndex = 0 }:
   return <>{out}</>;
 }
 
-export const countWords = (text: string) => text.replace(/\*/g, "").trim().split(/\s+/).length;
-
-export function Eyebrow({ children, className, line = true }: { children: ReactNode; className?: string; line?: boolean }) {
+/** Small label above a heading, with a short rule before it. */
+export function Eyebrow({ children, className, center = false }: { children: ReactNode; className?: string; center?: boolean }) {
   return (
-    <p className={cn("t-eyebrow flex items-center gap-4", className)}>
-      {line && <span aria-hidden className="h-px w-10 shrink-0 bg-accent" />}
+    <p className={cn("t-eyebrow flex items-center gap-3", center && "justify-center", className)}>
+      <span aria-hidden className="h-[2px] w-7 shrink-0 rounded-full bg-accent" />
       <span>{children}</span>
     </p>
   );

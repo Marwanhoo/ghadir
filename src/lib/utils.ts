@@ -1,4 +1,4 @@
-import type { Locale } from "./i18n";
+import { localeMeta, type Locale } from "./i18n";
 
 export function cn(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
@@ -10,8 +10,7 @@ export function fmt(template: string, vars: Record<string, string | number>): st
 }
 
 export function formatDate(locale: Locale, iso: string, style: "long" | "short" = "long"): string {
-  const tag = locale === "ar" ? "ar-AE-u-nu-latn" : "en-GB";
-  return new Intl.DateTimeFormat(tag, {
+  return new Intl.DateTimeFormat(localeMeta[locale].intl, {
     day: "numeric",
     month: style === "long" ? "long" : "short",
     year: "numeric",

@@ -1,93 +1,92 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { JsonLd, PageShell } from "@/components/layout/Chrome";
-import { ContactForm } from "@/components/forms/Forms";
+import { Clock, Mail, Phone } from "lucide-react";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { PageShell } from "@/components/layout/Chrome";
+import { OfficeCards, SectionHead, UaeMap } from "@/components/home/Sections";
 import { Reveal } from "@/components/motion/Reveal";
-import { OfficeCards } from "@/components/sections/Offices";
+import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { PageBody, PageHero, SectionHeading } from "@/components/ui/Section";
-import { getPracticeAreas } from "@/content/practice";
+import { PageHead } from "@/components/ui/PageHead";
+import { getDepartments } from "@/content/departments";
 import { routes, site, whatsappLink } from "@/content/site";
 import { getI18n } from "@/lib/dictionaries";
 import { href } from "@/lib/i18n";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
+import { stripAccent } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return pageMetadata({ locale, path: routes.contact, title: t.contact.meta.title, description: t.contact.meta.description, siteName: t.meta.name });
+  return pageMetadata({ locale, path: routes.contact, title: t.contact.eyebrow, description: `${stripAccent(t.contact.title)} ${t.contact.lead}`, siteName: t.meta.name });
 }
 
 export default async function ContactPage() {
   const { locale, t } = await getI18n();
   const c = t.contact;
-  const subjects = [t.nav.setup, ...getPracticeAreas(locale).map((a) => a.title)];
-
-  const channels = [
-    { label: c.channels.call, value: site.phoneDisplay, url: `tel:${site.phone}`, Icon: Phone, ltr: true },
-    { label: c.channels.whatsapp, value: c.channels.whatsappAction, url: whatsappLink(t.cta.whatsappText), Icon: WhatsAppIcon, ltr: false },
-    { label: c.channels.email, value: site.email, url: `mailto:${site.email}`, Icon: Mail, ltr: true },
-    { label: c.channels.visit, value: t.footer.officesValue, url: href(locale, routes.offices), Icon: MapPin, ltr: false },
+  const ways = [
+    { label: c.phone, value: site.phoneDisplay, href: `tel:${site.phone}`, icon: <Phone aria-hidden strokeWidth={1.6} className="size-6" />, ltr: true },
+    { label: c.whatsapp, value: site.phoneDisplay, href: whatsappLink(t.cta.whatsappText), icon: <WhatsAppIcon className="size-6" />, ltr: true },
+    { label: c.email, value: site.email, href: `mailto:${site.email}`, icon: <Mail aria-hidden strokeWidth={1.6} className="size-6" />, ltr: true },
+    { label: c.hours, value: c.hoursValue, href: null, icon: <Clock aria-hidden strokeWidth={1.6} className="size-6" />, ltr: false },
   ];
-
   return (
     <PageShell>
-      <PageHero
-        locale={locale}
-        eyebrow={c.hero.eyebrow}
-        title={c.hero.title}
-        lead={c.hero.lead}
-        crumbs={[{ label: t.nav.home, path: "/" }, { label: t.nav.contact }]}
-      />
+      <PageHead eyebrow={c.eyebrow} title={c.title} lead={c.lead}>
+        <ButtonLink href={href(locale, routes.book)}>{t.cta.book}</ButtonLink>
+      </PageHead>
 
-      <PageBody>
-
-      <section className="py-20 lg:py-32">
-        <div className="container-x grid gap-x-16 gap-y-14 lg:grid-cols-12">
-          {/* channels */}
-          <ul className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {channels.map(({ label, value, url, Icon, ltr }, i) => (
-              <Reveal as="li" key={label} delay={i * 90} className="min-w-0">
-                <a
-                  href={url}
-                  {...(url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex items-center gap-5 rounded-[1.25rem] border border-line bg-surface p-6 transition-[transform,border-color] duration-500 ease-expo hover:-translate-y-1 hover:border-accent/70"
-                >
-                  <span className="grid size-13 shrink-0 place-items-center rounded-full border border-line text-accent transition-colors duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
-                    <Icon aria-hidden strokeWidth={1.4} className="size-5" />
-                  </span>
+      <section className="pb-28">
+        <div className="container-x grid grid-cols-12 items-start gap-8">
+          <ul className="col-span-5 grid grid-cols-1 gap-4">
+            {ways.map((way, i) => {
+              const body = (
+                <>
+                  <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-tint text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-on-accent">{way.icon}</span>
                   <span className="min-w-0">
-                    <span className="t-label block text-muted">{label}</span>
-                    <span className="mt-1.5 block truncate font-display text-[1.45rem] leading-tight text-ink lang-ar:font-semibold">
-                      {ltr ? <bdi dir="ltr">{value}</bdi> : value}
-                    </span>
+                    <span className="t-label block text-muted">{way.label}</span>
+                    <span className="t-h4 mt-1.5 block text-ink">{way.ltr ? <bdi dir="ltr">{way.value}</bdi> : way.value}</span>
                   </span>
-                </a>
-              </Reveal>
-            ))}
+                </>
+              );
+              const cls = "group flex items-center gap-5 rounded-card bg-surface p-6 shadow-soft transition-all duration-700 ease-expo";
+              return (
+                <Reveal as="li" key={way.label} delay={i * 80}>
+                  {way.href ? (
+                    <a href={way.href} {...(way.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`${cls} hover:-translate-y-1 hover:shadow-lift`}>
+                      {body}
+                    </a>
+                  ) : (
+                    <div className={cls}>{body}</div>
+                  )}
+                </Reveal>
+              );
+            })}
           </ul>
-
-          {/* form */}
-          <Reveal delay={120} className="rounded-[1.5rem] border border-line bg-surface p-7 shadow-soft sm:p-10 lg:col-span-7 lg:p-14">
-            <h2 className="t-h3 text-ink">{c.formTitle}</h2>
-            <p className="mt-3 text-[1rem] text-ink-soft">{c.formLead}</p>
-            <div className="mt-10">
-              <ContactForm locale={locale} f={t.forms} subjects={subjects} channel={{ whatsapp: site.whatsapp, email: site.email }} />
-            </div>
+          <Reveal delay={150} className="col-span-7">
+            <ContactForm
+              locale={locale}
+              t={c.form}
+              phoneLabels={{ phoneCountry: t.book.details.phoneCountry, phoneSuggested: t.book.details.phoneSuggested, phoneAll: t.book.details.phoneAll }}
+              departments={getDepartments(locale).map((d) => ({ slug: d.slug, title: d.title }))}
+            />
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-sunken py-24 lg:py-32">
+      <section className="bg-tint py-28">
         <div className="container-x">
-          <SectionHeading eyebrow={t.offices.hero.eyebrow} title={c.officesTitle} />
-          <div className="mt-12 lg:mt-16">
-            <OfficeCards t={t} />
+          <div className="grid grid-cols-12 items-center gap-10">
+            <div className="col-span-5">
+              <SectionHead eyebrow={t.emirates.eyebrow} title={t.emirates.title} lead={t.emirates.lead} />
+            </div>
+            <Reveal variant="scale" className="col-span-7">
+              <UaeMap locale={locale} />
+            </Reveal>
+          </div>
+          <div className="mt-16">
+            <OfficeCards locale={locale} t={t} />
           </div>
         </div>
       </section>
-
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.nav.home, path: "/" }, { name: t.nav.contact, path: routes.contact }])} />
-      </PageBody>
     </PageShell>
   );
 }

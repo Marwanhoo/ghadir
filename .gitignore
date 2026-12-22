@@ -44,3 +44,6 @@ next-env.d.ts
 # local QA output and locally stored form submissions
 .qa/
 .data/
+
+# exported brand kit: generated from the running site by scripts/build-brand-kit.mjs
+/brand-kit/

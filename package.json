@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "assets": "node scripts/build-assets.mjs",
-    "map": "node scripts/build-map.mjs"
+    "map": "node scripts/build-uae-map.mjs",
+    "photos": "node scripts/build-photos.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.32",
@@ -29,5 +30,5 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "Bilingual (EN/AR) website for Lex Resolvo Consultancy"
+  "description": "Lex Resolvo — legal consultation platform, website (EN / AR / FR)"
 }

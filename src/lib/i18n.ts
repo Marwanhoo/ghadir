@@ -1,19 +1,27 @@
-export const locales = ["en", "ar"] as const;
+export const locales = ["en", "ar", "fr"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 
-export const localeMeta: Record<Locale, { name: string; short: string; dir: "ltr" | "rtl"; og: string; hreflang: string }> = {
-  en: { name: "English", short: "EN", dir: "ltr", og: "en_AE", hreflang: "en" },
-  ar: { name: "العربية", short: "ع", dir: "rtl", og: "ar_AE", hreflang: "ar" },
+/** `flag` names the drawing in components/brand/Flags; `intl` is the tag used to format dates and numbers. */
+export const localeMeta: Record<
+  Locale,
+  { name: string; short: string; dir: "ltr" | "rtl"; og: string; hreflang: string; flag: "gb" | "ae" | "fr"; intl: string }
+> = {
+  en: { name: "English", short: "EN", dir: "ltr", og: "en_AE", hreflang: "en", flag: "gb", intl: "en-GB" },
+  ar: { name: "العربية", short: "ع", dir: "rtl", og: "ar_AE", hreflang: "ar", flag: "ae", intl: "ar-AE-u-nu-latn" },
+  fr: { name: "Français", short: "FR", dir: "ltr", og: "fr_FR", hreflang: "fr", flag: "fr", intl: "fr-FR" },
 };
 
 export const isLocale = (value: string | undefined | null): value is Locale =>
   !!value && (locales as readonly string[]).includes(value);
 
 export const dirOf = (locale: Locale) => localeMeta[locale].dir;
-export const otherLocale = (locale: Locale): Locale => (locale === "en" ? "ar" : "en");
+
+/** One value per language. Content files use this so the three texts of an item sit side by side. */
+export type Localized<T = string> = Record<Locale, T>;
+export const pick = <T>(value: Localized<T>, locale: Locale): T => value[locale];
 
 /** Prefix an app path ("/about") with a locale ("/ar/about"). */
 export function href(locale: Locale, path = "/"): string {

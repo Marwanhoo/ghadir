@@ -1,69 +1,43 @@
-# Lex Resolvo — website
+# Lex Resolvo — consultation platform, website
 
-Bilingual (English / Arabic) website for **Lex Resolvo Consultancy**, a legal consultancy headquartered in the UAE.
-A redesign of the previous WordPress site, rebuilt with Next.js.
+Second design direction for **Lex Resolvo Consultancy**, a legal consultancy in the UAE: a new visual
+identity, a website built around booking a consultation, and the plan for the client app and admin panel
+that come after it. Arabic, English and French.
 
-<img src="docs/screenshots/home-en.webp" alt="The home page in English: a dark navy hero reading “Where trust meets legal resolution”, with the “How can we help?” finder along the bottom" width="100%">
+<img src="docs/screenshots/home-en.webp" alt="The home page: the headline “Law, resolved.” above a row of five arched windows showing Fujairah, Abu Dhabi and Dubai, with the “How can we help?” bar across the bottom" width="100%">
 
 - **Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · Motion · Lenis
-- **Languages:** `/en/…` and `/ar/…` (right-to-left), with automatic language detection on `/`
-- **Themes:** light and dark, following the visitor's system setting until they choose
+- **Languages:** `/en/…`, `/ar/…` (right-to-left) and `/fr/…`, with automatic detection on `/`
 - **Output:** every page is prerendered as static HTML; only `/api/contact` runs on the server
+- **State of this branch:** a presentation build. Desktop only for now, light theme only, and **sample data
+  throughout** (prices, advisors, availability, articles) — see [Content to confirm](#content-to-confirm-with-the-firm)
 
 **Contents:** [A look at the site](#a-look-at-the-site) · [Getting started](#getting-started) ·
-[Where things live](#where-things-live) · [Editing content](#editing-content) ·
-[The company profile](#the-company-profile) · [Motion and scroll performance](#motion-and-scroll-performance) ·
-[Forms and email](#forms-and-email) · [Design system](#design-system) · [SEO](#seo) ·
-[Regenerating assets](#regenerating-assets) · [Deployment](#deployment) · [Branches](#branches) ·
-[Content to confirm with the firm](#content-to-confirm-with-the-firm)
+[The presentation studio](#the-presentation-studio) · [Identity directions and logos](#identity-directions-and-logos) ·
+[The booking flow](#the-booking-flow) · [Where things live](#where-things-live) · [Editing content](#editing-content) ·
+[Motion and scroll performance](#motion-and-scroll-performance) · [Photography](#photography) ·
+[Scripts](#scripts) · [Forms and email](#forms-and-email) · [Branches](#branches) ·
+[Content to confirm with the firm](#content-to-confirm-with-the-firm) · [Not on this branch yet](#not-on-this-branch-yet)
 
 ## A look at the site
 
 Every picture below is the production build, captured by `scripts/readme-shots.mjs`. Stills leave out the
-motion — the hero receding under the next section, the ribbons, the counters — so run the site to see it move.
+motion — the doors that open the site, the walk through the arch, the logos drawing themselves — so run it.
 
-### English and Arabic
+### Three languages
 
-Arabic is not a translation dropped into the English layout. Every page is mirrored end to end, arrows
-included, and set in its own typefaces (Markazi Text and IBM Plex Sans Arabic).
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/home-ar.webp" alt="The home page in Arabic, laid out right to left">
-      <br><sub><b>Home, in Arabic.</b> The same hero as above, right to left.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/home-band-ar.webp" alt="Counters and the two word ribbons on the Arabic home page">
-      <br><sub><b>The word band.</b> Two ribbons gliding in opposite directions: the firm's vocabulary over its values.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/profile.webp" alt="The company profile in English, with the contents rail on the left">
-      <br><sub><b>Company profile, English.</b> Contents rail on the left.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/profile-ar.webp" alt="The company profile in Arabic, with the contents rail on the right">
-      <br><sub><b>Company profile, Arabic.</b> The same chapter, with the rail on the right.</sub>
-    </td>
-  </tr>
-</table>
-
-### Light and dark
-
-The site follows the visitor's system setting until they pick a theme; the switch spreads from the toggle as
-a circular reveal. The hero, the footer and the call-to-action bands stay dark in both.
+Each language is set in its own typefaces, and Arabic is mirrored end to end. The language menu shows a flag
+per language; the choice is remembered for the next visit.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/home-practice.webp" alt="The practice index on the home page, light theme">
-      <br><sub><b>Light.</b> The practice index: nineteen areas, each with its own page.</sub>
+      <img src="docs/screenshots/home-ar.webp" alt="The home page in Arabic, right to left">
+      <br><sub><b>Arabic.</b> Right to left, set in Alexandria.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/home-practice-dark.webp" alt="The practice index on the home page, dark theme">
-      <br><sub><b>Dark.</b> The same section, same tokens, other theme.</sub>
+      <img src="docs/screenshots/home-fr.webp" alt="The home page in French">
+      <br><sub><b>French.</b> The headline is sized so that it always fits one line.</sub>
     </td>
   </tr>
 </table>
@@ -73,81 +47,108 @@ a circular reveal. The hero, the footer and the call-to-action bands stay dark i
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/home-band.webp" alt="Four counters above the two word ribbons">
-      <br><sub><b>Figures and the word band.</b> The counters count up from zero as they scroll into view.</sub>
+      <img src="docs/screenshots/home-gate.webp" alt="Dubai Marina filling the screen, with the words “One country. Every jurisdiction.”">
+      <br><sub><b>Through the arch.</b> Scrolling the first screen widens the central arch until its picture fills the page.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/home-commitments.webp" alt="A dark section with numbered cards that scroll sideways">
-      <br><sub><b>Ten commitments.</b> The section pins in place and its cards travel sideways as the page scrolls.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/home-network.webp" alt="A list of nine jurisdictions beside a dotted map">
-      <br><sub><b>The network.</b> Nine jurisdictions listed beside a dotted map.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/home-partners.webp" alt="Two ribbons of free-zone and authority logos above a row of bank logos">
-      <br><sub><b>Relationships.</b> Free zones, authorities and banks, as logo ribbons in full colour.</sub>
+      <img src="docs/screenshots/home-departments.webp" alt="Eight department cards, each with an arched photograph and a small geometric glyph">
+      <br><sub><b>Choose your department.</b> Nineteen practice areas regrouped into eight doors.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/home-engagement.webp" alt="Five cards comparing engagement models">
-      <br><sub><b>Engagement models.</b> From a single matter to an outsourced legal function.</sub>
+      <img src="docs/screenshots/home-how.webp" alt="Step cards travelling sideways: pick a time, meet your advisor">
+      <br><sub><b>How it works.</b> The section pins and its four steps travel sideways with the scroll.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/home-closing.webp" alt="The closing band of the home page: “Let's resolve it — together”">
-      <br><sub><b>The closing band.</b> Book a consultation, or open a WhatsApp chat.</sub>
-    </td>
-  </tr>
-</table>
-
-### Inner pages
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/mega-menu.webp" alt="The Expertise menu open, listing nineteen practice areas in three columns">
-      <br><sub><b>Expertise menu.</b> All nineteen practice areas, one hover away on every page.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/expertise-detail.webp" alt="The Banking and Finance practice page">
-      <br><sub><b>A practice area.</b> Every inner page opens on a pinned hero that the content slides over.</sub>
+      <img src="docs/screenshots/home-emirates.webp" alt="A dotted map of the UAE with pins on Dubai, Abu Dhabi and Fujairah">
+      <br><sub><b>Where we work.</b> A dotted map drawn from real coordinates, and the three offices.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/contact.webp" alt="The contact form, with a country-code picker and an attachments area">
-      <br><sub><b>Contact.</b> Country code and number, attachments (PDF or photos) and an optional link.</sub>
+      <img src="docs/screenshots/home-app.webp" alt="Two phones showing a chat and a home screen of the future client app">
+      <br><sub><b>The app, previewed.</b> Drawn in code, in the site's own colours.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/planner.webp" alt="The business setup planner on its second question">
-      <br><sub><b>Business setup planner.</b> Seven short questions; an advisor replies with a route.</sub>
+      <img src="docs/screenshots/mega-menu.webp" alt="The Services menu open, listing the eight departments beside an arched photograph">
+      <br><sub><b>Services menu.</b> All eight departments one hover away, on every page.</sub>
     </td>
   </tr>
 </table>
 
-### On a phone
+### Booking a consultation
 
 <table>
   <tr>
-    <td width="25%" valign="top">
-      <img src="docs/screenshots/phone-home.webp" alt="The home page on a phone">
-      <br><sub><b>Home.</b></sub>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/booking.webp" alt="The booking flow on its third step, with a summary of the booking and its fee on the right">
+      <br><sub><b>Six short steps.</b> The summary and the fee, VAT included, follow every choice.</sub>
     </td>
-    <td width="25%" valign="top">
-      <img src="docs/screenshots/phone-menu.webp" alt="The full-screen menu on a phone">
-      <br><sub><b>Menu.</b> Full screen, numbered.</sub>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/booking-ar.webp" alt="The booking flow in Arabic">
+      <br><sub><b>In Arabic.</b> A link can open the flow with the department already chosen.</sub>
     </td>
-    <td width="25%" valign="top">
-      <img src="docs/screenshots/phone-dock-ar-dark.webp" alt="The Arabic home page on a phone in the dark theme, with the call, WhatsApp and booking dock along the bottom">
-      <br><sub><b>Arabic, dark.</b> The dock keeps call, WhatsApp and booking within reach.</sub>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/department.webp" alt="The Company Formation and Licensing department page">
+      <br><sub><b>A department.</b> Its services, each with its own “Book this” button.</sub>
     </td>
-    <td width="25%" valign="top">
-      <img src="docs/screenshots/phone-profile.webp" alt="The company profile on a phone, with a chapter progress bar under the header">
-      <br><sub><b>Company profile.</b> A “chapter 04 / 13” bar replaces the contents rail.</sub>
+    <td width="50%" valign="top"></td>
+  </tr>
+</table>
+
+### One site, four identities
+
+The same pages in the other three identity directions, switched live from the studio.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/screenshots/identity-dune.webp" alt="The home page in the Dune direction: sand, brown and copper, with the Gate logo">
+      <br><sub><b>Dune</b> with the Gate logo.</sub>
     </td>
+    <td width="33%" valign="top">
+      <img src="docs/screenshots/identity-oasis.webp" alt="The home page in the Oasis direction: emerald and gold, with the Equilibrium logo">
+      <br><sub><b>Oasis</b> with the Equilibrium logo.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/screenshots/identity-signal.webp" alt="The Arabic home page in the Signal direction: graphite and cobalt, with the Last word logo">
+      <br><sub><b>Signal</b>, in Arabic, with the Last word logo.</sub>
+    </td>
+  </tr>
+</table>
+
+### The presentation studio
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/studio-panel.webp" alt="The studio drawer open: four identity directions, six logo concepts and links to the boards">
+      <br><sub><b>The drawer.</b> Identity, logo, language and the four boards.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/studio-logo.webp" alt="The Gate logo concept on its stage, with its story and six variations">
+      <br><sub><b>Logo lab.</b> Each concept with its story, variations and a “Use on the site” button.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/studio-identity.webp" alt="The Dune identity sheet: logo, colours, typefaces and the direction in use">
+      <br><sub><b>Identity sheets.</b> Each direction drawn in its own colours and typefaces.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/studio-plan.webp" alt="A preview of the admin panel beside a phone showing the client app">
+      <br><sub><b>Platform plan.</b> Website, client app and admin panel, and the order to build them.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/studio-logos.webp" alt="The six logo marks side by side: Resolve, Gate, Thread, Equilibrium, Last word and Meezan">
+      <br><sub><b>Side by side.</b> The six marks at the same size.</sub>
+    </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
@@ -164,168 +165,196 @@ npm run lint
 npm run typecheck
 ```
 
-Nothing has to be configured to run the site locally; `.env.example` lists what a deployment needs
-(see [Forms and email](#forms-and-email)).
+Nothing has to be configured to run the site locally. Open `http://localhost:3000`, then the **Studio**
+button in the bottom corner for everything that is being proposed.
+
+## The presentation studio
+
+The studio is how the work is shown to the firm. A floating button (bottom corner, every page) opens a drawer
+that changes the **identity direction** and the **logo concept** on the whole site at once, switches
+language, replays the opening curtain, and links to four boards:
+
+| Board | Address | What it holds |
+| --- | --- | --- |
+| Overview | `/studio` | The four boards, what stayed from the first version, what is new, photo credits |
+| Logo lab | `/studio/logo` | Six logo concepts: story, variations, side by side, and on real things |
+| Identity sheets | `/studio/identity` | Four directions: logo, colours, typefaces, in use, design tokens |
+| Platform plan | `/studio/plan` | Surfaces, roles, the booking journey, modules, admin preview, UAE specifics, roadmap |
+| Ideas | `/studio/ideas` | Kept from the first version, new in this one, proposed next |
+
+The choice is kept in the browser (`localStorage`) and applied before first paint, so it survives reloads
+and never flashes. The studio pages exist in English and Arabic; French shows the English text.
+
+**Before the site goes public**, set `NEXT_PUBLIC_STUDIO=off`: the button disappears and the footer links to
+the studio go with it. The studio pages are already kept out of `sitemap.xml` and blocked in `robots.txt`.
+
+## Identity directions and logos
+
+Four directions and six logo concepts are defined once and can be combined freely.
+
+| Direction | Mood | Typefaces (Latin · Arabic) |
+| --- | --- | --- |
+| **Tide** (default) | The firm's own navy, teal and steel blue, used lighter | Montserrat, Gelasio · Alexandria, IBM Plex Sans Arabic |
+| **Dune** | Sand, oud brown and copper | Fraunces, DM Sans · El Messiri, Tajawal |
+| **Oasis** | Emerald with a line of gold | Instrument Serif, Instrument Sans · Reem Kufi, Noto Kufi Arabic |
+| **Signal** | Graphite, cobalt and an orange spark | Space Grotesk, Inter · Readex Pro |
+
+Tide takes its colours and families from the brand kit the firm supplied (`design-tokens.css`).
+
+| Logo | The idea |
+| --- | --- |
+| **Resolve** (default) | The L of Lex turns into the tick of Resolvo, inside a closed ring |
+| **Gate** | L and R are the two leaves of an arched door, light in the seam |
+| **Thread** | One unbroken line writes L, then R, then runs straight on |
+| **Equilibrium** | The two O's of Resolvo hang from a beam as the pans of a balance |
+| **Last word** | The final o is a full stop |
+| **Meezan** | The current logo, unchanged, set in motion — the reference |
+
+Where they live:
+
+- `src/content/identities.ts` — names, moods, palettes and typeface names (what the studio lists).
+- `src/app/globals.css` — one `[data-identity="…"]` block per direction: palette (`--c-*`), typefaces, weights,
+  corner radii. Semantic tokens (`--bg`, `--ink`, `--brand`, `--accent` …) are derived from the palette, so a
+  component never names a colour. Any element can carry `data-identity` to show another direction inside the page.
+- `src/lib/fonts.ts` — the typefaces of all four directions. Only the default one is preloaded.
+- `src/components/brand/Logos.tsx` — the six logos, drawn in code. They take their colours from
+  `--logo-a / --logo-b / --logo-c`, so every logo works in every direction. Their animations are in `globals.css`.
+
+To make another direction or logo the default, change `DEFAULT_IDENTITY` / `DEFAULT_LOGO` in `identities.ts`
+(and re-run `npm run icons` for the browser icon and social card).
+
+## The booking flow
+
+`/book` is a working front end over sample data: department → service → format → time → details → confirm.
+
+- A link can pre-select: `/book?dept=company-formation&service=free-zone`, or `/book?unsure=1` for a visitor
+  who would rather describe the issue than name a department.
+- The fee is itemised live: session price, 5% VAT, total. A 15-minute discovery call is free.
+- Availability is generated: Monday to Friday, 09:00–17:30 (Friday until 12:00), about a third of the slots
+  marked as taken — the same ones on every visit, and different ones per advisor.
+- Confirming issues a reference (`LR-261223-7K2M`), offers a calendar file and a WhatsApp message, and stores
+  the booking in the browser (`localStorage`, key `lr-bookings`). **Nothing is sent and nothing is charged.**
+
+All of it comes from `src/content/booking.ts` and `src/content/departments.ts`. In the finished platform those
+two files are replaced by the admin panel and an API; the screens stay.
 
 ## Where things live
 
 ```
 src/
   app/
-    [locale]/              all pages (home, about, profile, expertise, team, clients, insights,
-                           careers, contact, offices, network, business-setup, legal pages)
-    api/contact/route.ts   receives every form on the site
-    globals.css            design tokens (colours, type, motion) for both themes
+    [locale]/              home, services, services/[slug], book, about, insights, insights/[slug],
+                           contact, studio (overview, logo, identity, plan, ideas)
+    api/contact/route.ts   receives the contact form
+    globals.css            identity directions, design tokens, motion, logo animations
     sitemap.ts · robots.ts · manifest.ts · icon.svg
-  proxy.ts                 language detection + redirects from the old WordPress URLs
+  proxy.ts                 language detection + redirects from the old WordPress addresses
   components/
-    brand/                 the logo, vectorised from the firm's own artwork
-    layout/                header, mega menu, mobile menu, footer, theme + language switches
-    sections/              page sections (hero, practice index, map, reviews, …)
-    forms/                 contact form (country codes, attachments, link), careers form,
-                           business-setup planner, newsletter
-    motion/                scroll reveals, parallax, counters, pinned horizontal scroll
-    ui/                    buttons, headings, icons
+    brand/                 the six logos, the language flags
+    layout/                header, footer, language menu, studio drawer, opening curtain
+    home/                  the hero scene and the home-page sections
+    booking/               the booking flow
+    studio/                controls used by the studio boards
+    forms/                 contact form, phone field with country code
+    motion/                scroll reveals, counters, pinned sideways scroll, marquee, cursor label
+    ui/                    buttons, headings, page head, glyphs, photographs
   content/                 ALL copy and data — this is what you edit to change the site
-  lib/                     i18n helpers, fonts, SEO/metadata, form helpers
-scripts/                   one-off generators (images, logo, map), visual QA helpers, README screenshots
+  lib/                     languages, fonts, SEO, form helpers, the studio's state
+scripts/                   generators (photos, map, icons, brand kit) and visual QA helpers
 docs/screenshots/          the pictures in this README
-_legacy/                   snapshot of the old WordPress site (pages, text, media) — reference only
+_legacy/                   snapshot of the old WordPress site — reference only
 ```
 
 ## Editing content
 
-Everything visible on the site comes from `src/content/`:
-
 | File | What it holds |
 | --- | --- |
-| `en.ts` / `ar.ts` | All interface text and page copy. `ar.ts` must mirror `en.ts` exactly — TypeScript will flag a missing key. |
-| `practice.ts` | The 19 practice areas (title, summary, overview, services, focus areas) in both languages. |
-| `network.ts` | The nine jurisdictions. |
-| `articles.ts` | Insights articles, written as simple blocks (paragraphs, headings, lists). |
-| `partners.ts` | Banks, free zones and authorities shown in the logo ribbons. |
-| `site.ts` | Phone, email, WhatsApp number, social links, the company-profile PDF. |
-| `dial-codes.ts` | International dialling codes for the phone fields (country names come from the browser, in the visitor's language). |
+| `en.ts` / `ar.ts` / `fr.ts` | Interface text. `ar.ts` and `fr.ts` must mirror `en.ts` — TypeScript flags a missing key. |
+| `departments.ts` | The eight departments: titles, summaries, services and typical questions, in three languages. |
+| `booking.ts` | Session lengths and prices, meeting formats, advisors, opening hours. |
+| `insights.ts` | The articles, in three languages. |
+| `identities.ts` | Identity directions and logo concepts. |
+| `studio.ts` | Copy of the studio boards (English and Arabic). |
+| `site.ts` | Phone, email, WhatsApp, social links, offices, routes. |
+| `partners.ts` | Free zones, authorities and banks in the logo ribbons. |
+| `photos.ts`, `uae-map.ts` | Generated — see [Scripts](#scripts). |
 
-Headlines may wrap one phrase in `*asterisks*` — it is rendered in the accent style
-(italic brass in English, brass in Arabic).
+Items with three languages keep them side by side (`{ en, ar, fr }`), so a translation is never far from its
+source. A headline may wrap one phrase in `*asterisks*`: it is set in the direction's accent style.
 
-**Add a practice area:** add an entry to `base`, `en` and `ar` in `practice.ts`, then drop an image at
-`public/images/practice/<slug>.webp`. The page, menu entry, sitemap entry and links appear automatically.
+**Add a service:** add a line to its department in `departments.ts`. It appears on the department page, in the
+booking flow and in the counters.
 
-**Add an article:** add an entry to `base`, `en` and `ar` in `articles.ts`.
-
-## The company profile
-
-`/profile` is the web edition of the corporate profile: thirteen chapters on one scrolling page, with a
-contents rail on desktop and a "chapter 04 / 13" progress bar on phones. It reuses the copy in
-`en.ts` / `ar.ts` (vision, mission, principles, approach, client structures, sectors, engagement models),
-so editing the content once updates both the site and the profile.
-
-The download button at the end points to `site.profilePdf` in `src/content/site.ts` — currently the PDF the
-firm already publishes. A copy of that file sits at the same path under `public/wp-content/…`, so the address
-keeps working after the domain moves to this site. When the new PDF is ready, replace the file (or the link).
+**Add a language:** add it to `locales` and `localeMeta` in `src/lib/i18n.ts`, draw its flag in
+`components/brand/Flags.tsx`, add a dictionary file, and give every `{ en, ar, fr }` item its text —
+TypeScript lists what is missing.
 
 ## Motion and scroll performance
 
-The site is built so that scrolling never waits on JavaScript:
+- **The opening curtain** (first visit of a session): the logo draws itself on two closed doors, a seam of
+  light appears, the doors part. Pure CSS, started by a small inline script before first paint.
+- **The hero scene** is one pinned screen that lasts 2.7 screens of scrolling: the central arch is a full-screen
+  picture behind an arch-shaped `clip-path` that widens with the scroll. Nothing is scaled up, so it stays sharp.
+- **Scroll-linked values** come from Motion's `useScroll`. Opacity and transforms are handed to the browser as
+  native view timelines and run off the main thread. One consequence worth knowing: a view timeline is inset
+  by the scroller's `scroll-padding`, so `<html>` has none — anchor targets carry `scroll-mt-*` instead.
+- **Reveals** use one shared `IntersectionObserver` that only flips a `data-in` attribute; the motion is CSS
+  (`[data-reveal]` in `globals.css`). Headlines rise word by word; strokes draw; pictures open as arches.
+- **Logos** animate with CSS: under `.lg-play`, on hover of `.lg-hover`, and inside the curtain.
+- **Identity switching** uses a view transition that spreads from the swatch that was clicked.
+- Motion respects `prefers-reduced-motion`; smooth scrolling is enabled on desktop pointers only.
 
-- **Entrances** (hero, page headers, the first-visit logo intro) are CSS animations.
-- **Reveals** use one shared `IntersectionObserver` that only flips a `data-in` attribute; the motion is CSS.
-- **Scroll-linked effects** — the hero receding under the next section, the lean of the word band, chapter
-  numerals, the closing headline — use CSS scroll timelines (`.sd-*` classes in `globals.css`), which the
-  browser runs on the compositor thread. Browsers without support simply show the finished state.
-  A `view()` timeline follows the nearest scrolling ancestor, and `overflow: hidden` counts as one: a
-  section that contains `.sd-drift` / `.sd-zoom` must clip with `overflow-clip`, or the effect stands still.
-- **The word band** on the home page is two CSS marquees travelling in opposite directions — the firm's
-  vocabulary (`band.lexicon`) and its values (`band.values`) in `en.ts` / `ar.ts`. Its speed follows the
-  amount of text, so adding or removing words does not change the pace.
-- **Layering** (`CoverUnder`, `RevealUnder`, `.sheet`) is plain sticky positioning: a pinned hero, sections
-  that slide over each other like sheets, and a footer revealed from beneath the page.
-- JavaScript-driven motion is limited to things that need it: the pinned horizontal section, counters,
-  the cursor-following image preview, the map, the planner.
-- No `backdrop-filter` on moving elements, no permanent `will-change`, no blend modes on the logo ribbons.
+`node scripts/qa-perf.mjs <url> [--cpu 4]` scrolls a page like a visitor and reports frame pacing. On the
+production build the home page holds 60 fps with no long frames; with the processor slowed four times it
+shows a single long frame in a full pass.
 
-`node scripts/qa-perf.mjs <url> [--mobile] [--cpu 4]` scrolls a page like a visitor and reports frame
-pacing (it needs `npm i --no-save puppeteer-core`). On the production build the home page holds 60 fps with
-no long frames, including on an emulated phone with the processor slowed four times.
+## Photography
 
-Other helpers in `scripts/` (same requirement): `qa-walk.mjs` captures a page as a grid of what is on screen
-at each scroll position (use it for the home page — a single full-page capture breaks above 16,000 px),
-`qa-sheet.mjs` lays a whole inner page out as one image, `qa-health.mjs` sweeps every page for errors and
-overflow, `qa-flows.mjs` and `qa-contact.mjs` drive the menus, the planner and the contact form.
+The pictures are **placeholders from Wikimedia Commons**, each under a free licence (CC0, CC BY or CC BY-SA).
+Author and licence travel with every picture in `src/content/photos.ts` and are listed on `/studio#credits`.
+
+```bash
+npm run photos             # fetch whatever is missing
+npm run photos -- --force  # fetch everything again
+```
+
+To add one, put its Commons file title in the list at the top of `scripts/build-photos.mjs` and run the script.
+The `duotone` option of `<Photo>` tints a picture with the current direction's colours.
+
+Before launch the firm should supply its own photography: these are documentary pictures of varying quality,
+and the UAE has no general freedom of panorama for recent buildings — a point for the firm's own review.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run photos` | Downloads the photographs and writes `src/content/photos.ts` (credits). |
+| `npm run map` | Rebuilds the dotted map of the UAE (`src/content/uae-map.ts`). Needs `npm i --no-save world-atlas topojson-client d3-geo`. |
+| `npm run icons` | Browser icon, home-screen icons and the social card, from the default logo. |
+| `node scripts/build-brand-kit.mjs [url]` | Exports `brand-kit/`: per direction, the logos as transparent PNGs, an identity sheet and `design-tokens.css`. Needs the site running. Not committed. |
+| `node scripts/readme-shots.mjs [url]` | Re-shoots the pictures in this README from a running production build. |
+| `node scripts/qa-health.mjs <url>` | Loads every page in three languages and reports errors, overflow and hidden content. |
+| `node scripts/qa-booking.mjs <url> <out.png> [locale]` | Drives the booking flow to its confirmation and lays the steps out as one image. |
+| `node scripts/qa-walk.mjs`, `qa-shot.mjs`, `qa-sheet.mjs`, `qa-perf.mjs` | Screenshots of what is on screen at each scroll position, single captures, whole-page sheets, scroll smoothness. |
+
+The QA and screenshot helpers need `npm i --no-save puppeteer-core` and use the installed Google Chrome.
+`npm i --no-save` removes the other unsaved packages, so install the one you need last.
 
 ## Forms and email
 
-All forms post to `/api/contact`. Configure delivery with environment variables (see `.env.example`):
+The contact form posts to `/api/contact`. Configure delivery with environment variables (see `.env.example`):
 
 | Variable | Purpose |
 | --- | --- |
 | `RESEND_API_KEY` | API key from [resend.com](https://resend.com) |
-| `CONTACT_TO_EMAIL` | Where submissions are sent (comma-separated for several addresses) |
+| `CONTACT_TO_EMAIL` | Where messages are sent (comma-separated for several addresses) |
 | `CONTACT_FROM_EMAIL` | Verified sender, e.g. `Lex Resolvo Website <website@lex-resolvo.com>` |
 | `NEXT_PUBLIC_SITE_URL` | Public address of the site, used for canonical links and the sitemap |
+| `NEXT_PUBLIC_STUDIO` | Set to `off` to hide the presentation studio |
 
-Behaviour:
-
-- **Configured** → submissions are emailed, with any files attached.
-- **Not configured, development** → submissions are written to `.data/submissions.jsonl` (files to `.data/uploads/`) so nothing is lost while building.
-- **Not configured, production** → the form shows an error and offers to send the same details by WhatsApp or email instead.
-
-Spam protection: a hidden honeypot field and a simple per-address rate limit.
-
-What the forms collect:
-
-- **Phone** — a country code (every country, the firm's nine jurisdictions first; the UAE is preselected)
-  and the number. A number typed or pasted in international form (`+44 …`, `0044 …`) selects its country by
-  itself, and the leading zero of a local number is dropped, so the firm receives `+971 50 123 4567`.
-- **Attachments** (contact and jurisdiction enquiry forms) — up to 5 PDF files or pictures (JPG, PNG, WebP,
-  HEIC), picked or dropped onto the form. Large photographs are scaled down in the browser before upload.
-- **Link** (same forms) — an optional web address, e.g. a shared folder; `https://` is added when missing.
-- **CV** (careers form) — one PDF, DOC or DOCX file.
-
-Upload limits: the files of one submission may total **4 MB** by default. That keeps the request under the
-4.5 MB cap of serverless hosts such as Vercel; on a Node server set `NEXT_PUBLIC_UPLOAD_MAX_MB` (up to 25)
-before building and the limit, the server check and the hints beside the fields all follow. The server
-refuses a larger request without reading it into memory, and checks every file by its content rather than
-its name — a file that is not really a PDF, an image or a Word document is rejected.
-
-## Design system
-
-Colours, type and motion are defined once in `src/app/globals.css`:
-
-- Brand colours were sampled from the official logo: navy `#1F3D49`, steel blue `#3E7496`, graphite `#6D6E71`, with a brass accent.
-- `[data-theme="light" | "dark"]` switch the tokens; `.surface-dark` keeps a section dark in both themes (hero, footer, call-to-action bands).
-- Type: Cormorant Garamond + IBM Plex Sans (Latin), Markazi Text + IBM Plex Sans Arabic (Arabic), all self-hosted by `next/font`.
-- Motion respects `prefers-reduced-motion`; smooth scrolling is enabled on desktop pointers only.
-
-## SEO
-
-- Localised titles and descriptions, canonical URLs and `hreflang` alternates on every page
-- `sitemap.xml`, `robots.txt`, web manifest, Open Graph image
-- JSON-LD: `LegalService`, `FAQPage`, `BreadcrumbList`, `Article`, `Person`
-- Permanent redirects from the old WordPress URLs (`/about-us`, `/our-expertise`, `/lawyers`, …) in `src/proxy.ts`
-
-## Regenerating assets
-
-```bash
-npm run assets   # images, logo paths, icons and the social card, from _legacy/media
-npm run map      # dotted map (needs: npm i --no-save world-atlas topojson-client d3-geo)
-```
-
-The pictures in this README are regenerated from a running production build:
-
-```bash
-npm run build && npm start                               # in one terminal
-node scripts/readme-shots.mjs http://localhost:3000      # in another; needs: npm i --no-save puppeteer-core
-```
-
-The list of pictures — page, theme, screen size, where to scroll — is at the top of that script.
-
-## Deployment
-
-Any host that runs Next.js works (Vercel, or a Node server with `npm run build && npm start`).
-Set the environment variables above, point the domain at the host, and the old URLs will redirect on their own.
+Without the keys, a message sent in development is written to `.data/submissions.jsonl`; in production the
+form shows an error and points to WhatsApp and email. Phone numbers go through `<PhoneField>` (country code
+and number, sent as one field). The booking flow does not use this route: it is a demonstration.
 
 ## Branches
 
@@ -333,16 +362,42 @@ Each design direction lives on a branch of its own, so they can be run and compa
 
 | Branch | Design |
 | --- | --- |
-| `main` | The first direction, built on the firm's existing identity: navy, steel blue and brass sampled from the logo, Cormorant Garamond with Markazi Text. Everything in this README describes it. |
+| `main` | The first direction, built on the firm's existing identity: dark navy, steel blue and brass, Cormorant Garamond. English and Arabic, light and dark, the full content of the old site. |
+| `platform-v2` | **This branch.** A new look built around booking a consultation: four identity directions and six logo concepts switchable live, eight departments, a six-step booking flow, Arabic / English / French, and the plan for the client app and admin panel. Light theme, desktop first, sample data. |
 
 ## Content to confirm with the firm
 
-These came from the old site as-is, or had to be drafted, and should be reviewed before launch:
+This branch is a proposal. Everything below is either a placeholder or a decision that belongs to the firm.
 
-- **Terms of Use** and **Legal Notice** were empty on the old site — the text here is a draft for legal review.
-- The founder's biography differed between two old pages (10,000 vs 50,000 agreements; the university of the law degree). The site uses the more recent "About" wording.
-- The Abu Dhabi office has no published address yet; a high-resolution founder portrait would improve the People page (the only photo available is 115 px).
-- Claims softened or left out for regulatory caution: "95% success rate", "Risk-free business growth"; named testimonials from the old "Our Clients" page (kept in `_legacy/`, not published). "Round-the-clock availability" and "free first consultation" are kept and should be confirmed.
-- The company-profile PDF is 32 MB — the firm plans to produce a new one; the web edition at `/profile` is the primary version meanwhile.
-- The contact form now accepts documents and photographs. The Privacy Policy should say so ("Information we collect"), and the firm may want a line asking visitors not to send confidential documents before an engagement is confirmed (the Terms already say this).
-- The Arabic name of the third founding principle was changed from «العملية» to «الواقعية» (on its own, «العملية» reads as "the operation"). Revert in `ar.ts` if the firm prefers the original.
+**Sample data, to be replaced**
+
+- Consultation lengths and **prices** (free 15 minutes, AED 350, AED 600), and the 5% VAT line.
+- **Advisors**: invented names, there to show how profiles will look. Only the founder is real.
+- **Availability** and **working hours** (Monday to Friday, 9:00–18:00).
+- The six **articles**: short general explanations written to show the format. They need legal review or
+  replacement, and must not be published as they are.
+- The figures in the admin-panel preview, and the durations in the roadmap (indicative).
+
+**Wording and structure to review**
+
+- The regrouping of nineteen practice areas into **eight departments**, their names and their service lists.
+- **Disputes & Arbitration** is worded as strategy, preparation and counsel. Whether the firm can also say it
+  represents clients before the courts depends on its licence — please confirm before changing the wording.
+- The new line **“Law, resolved.”** (Arabic «لكل مسألة حلّ.», French « Le droit, résolu. »). The firm's existing
+  line, “Where trust meets legal resolution”, is kept in the footer.
+- The French translation of that existing line, and the Arabic spelling of the name (ليكس ريزولفو).
+- “Free first consultation” appears as the free discovery call — confirm that the firm offers it.
+
+**Carried over from the first version**
+
+- The Abu Dhabi office has no published address yet.
+- The founder's portrait is 230 px wide; a larger one is needed.
+- Terms of Use, Privacy Policy and Legal Notice are not on this branch yet; the drafts are on `main`.
+
+## Not on this branch yet
+
+- Phone and tablet layouts (the page keeps its desktop width and scrolls sideways on small screens).
+- A dark theme.
+- Legal pages, careers, the company profile and the country pages of the first version.
+- Anything behind the booking flow: accounts, payment, email and WhatsApp confirmations, the admin panel.
+  The order to build them is on `/studio/plan`.

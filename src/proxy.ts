@@ -1,37 +1,26 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { articleSlugs } from "@/content/articles";
-import { networkSlugs } from "@/content/network";
-import { practiceSlugs } from "@/content/practice";
+import { departmentSlugs } from "@/content/departments";
+import { articleSlugs } from "@/content/insights";
 import { LOCALE_COOKIE, isLocale, negotiateLocale } from "@/lib/i18n";
 
 /** Routes with a slug, and the only slugs that exist for each. */
 const SLUGS: Record<string, readonly string[]> = {
-  expertise: practiceSlugs,
-  network: networkSlugs,
+  services: departmentSlugs,
   insights: articleSlugs,
 };
 
 /** Paths of the previous WordPress site → their new home (without locale). */
 const LEGACY: Record<string, string> = {
   "/about-us": "/about",
-  "/our-expertise": "/expertise",
-  "/our-clients": "/clients",
-  "/lawyers": "/team",
+  "/our-expertise": "/services",
+  "/our-clients": "/about",
+  "/lawyers": "/about",
   "/articles": "/insights",
-  "/setting-up-a-company-in-dubai": "/insights/setting-up-a-company-in-dubai",
+  "/setting-up-a-company-in-dubai": "/services/company-formation",
   "/contact-us": "/contact",
-  "/our-offices": "/offices",
-  "/terms-and-condition": "/terms",
-  "/united-arab-emirates": "/network/uae",
-  "/uk": "/network/uk",
-  "/ksa": "/network/ksa",
-  "/kuwait": "/network/kuwait",
-  "/qatar": "/network/qatar",
-  "/egypt": "/network/egypt",
-  "/oman": "/network/oman",
-  "/bahrain": "/network/bahrain",
-  "/india": "/network/india",
+  "/our-offices": "/contact",
+  "/united-arab-emirates": "/about",
 };
 
 export function proxy(request: NextRequest) {

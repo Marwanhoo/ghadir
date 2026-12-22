@@ -27,59 +27,50 @@ fs.mkdirSync(outDir, { recursive: true });
 
 // Captured at twice the density and scaled down, so text stays crisp at the size GitHub shows it.
 const DESKTOP = { viewport: { width: 1440, height: 900, deviceScaleFactor: 2 }, width: 1600 };
-const PHONE = { viewport: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, width: 780 };
 
 // `at` is an expression evaluated in the page; these build the common ones.
 const $ = (selector) => `document.querySelector(${JSON.stringify(selector)})`;
-/** Home-page sections carry no ids, so they are addressed by position: 0 hero, 1 intro, 2 practice areas,
- *  3 commitments, 4 business setup, 5 founder, 6 reviews, 7 network, 8 partners, 9 engagement, 10 FAQ, 11 closing. */
+/** Home-page sections by position: 0 hero scene, 1 statement, 2 departments, 3 how it works, 4 emirates,
+ *  5 numbers, 6 app, 7 partners, 8 insights, 9 closing. */
 const home = (n) => `document.querySelectorAll("main section")[${n}]`;
 
 /**
- * name    file name in docs/screenshots
- * path    page to open
- * theme   "light" (default) or "dark"
- * phone   capture at phone size
- * at, dy  element to bring to the top of the screen, and how far past it (negative: leave room above)
- * do      interactions before the capture: ["hover", selector], ["click", selector],
- *         ["select", selector, optionIndex]
+ * name      file name in docs/screenshots
+ * path      page to open
+ * identity  identity direction to apply first: "tide" (default), "dune", "oasis", "signal"
+ * logo      logo concept to apply first (default "resolve")
+ * at, dy    element to bring to the top of the screen, and how far past it (negative: leave room above)
+ * do        interactions before the capture: ["hover", selector], ["click", selector],
+ *           ["select", selector, optionIndex]
  */
 const SHOTS = [
   // — home page, top to bottom
   { name: "home-en", path: "/en" },
   { name: "home-ar", path: "/ar" },
-  { name: "home-band", path: "/en", at: $(".marquee"), dy: -470 },
-  { name: "home-band-ar", path: "/ar", at: $(".marquee"), dy: -470 },
-  { name: "home-practice", path: "/en", at: home(2), dy: 60 },
-  { name: "home-practice-dark", path: "/en", theme: "dark", at: home(2), dy: 60 },
-  { name: "home-commitments", path: "/en", at: home(3), dy: -20 },
-  { name: "home-network", path: "/en", at: home(7), dy: 0 },
-  { name: "home-partners", path: "/en", at: home(8), dy: 40 },
-  { name: "home-engagement", path: "/en", at: home(9), dy: 40 },
-  { name: "home-closing", path: "/en", at: home(11), dy: 0 },
+  { name: "home-fr", path: "/fr" },
+  { name: "home-gate", path: "/en", at: home(0), dy: 1650 },
+  { name: "home-departments", path: "/en", at: home(2), dy: 250 },
+  { name: "home-how", path: "/en", at: home(3), dy: 420 },
+  { name: "home-emirates", path: "/en", at: home(4), dy: 50 },
+  { name: "home-app", path: "/en", at: home(6), dy: -70 },
   { name: "mega-menu", path: "/en", do: [["hover", "header nav a[aria-expanded]"]] },
 
   // — inner pages
-  { name: "expertise-detail", path: "/en/expertise/banking-finance" },
-  { name: "profile", path: "/en/profile", at: $("#vision"), dy: -260 },
-  { name: "profile-ar", path: "/ar/profile", at: $("#vision"), dy: -260 },
-  { name: "contact", path: "/en/contact", at: $("main form"), dy: -270 },
-  {
-    name: "planner",
-    path: "/en/business-setup",
-    at: $("main form"),
-    dy: -130,
-    do: [
-      ["select", "main form select", 1],
-      ["click", "main form button[type='submit']"],
-    ],
-  },
+  { name: "department", path: "/en/services/company-formation" },
+  { name: "booking", path: "/en/book?dept=company-formation&service=free-zone" },
+  { name: "booking-ar", path: "/ar/book?dept=banking-finance-tax" },
 
-  // — phone
-  { name: "phone-home", path: "/en", phone: true },
-  { name: "phone-menu", path: "/en", phone: true, do: [["click", "header button[aria-controls='mobile-menu']"]] },
-  { name: "phone-dock-ar-dark", path: "/ar", phone: true, theme: "dark", at: home(1), dy: 700 },
-  { name: "phone-profile", path: "/en/profile", phone: true, at: $("#who"), dy: -90 },
+  // — the same site in the other identity directions
+  { name: "identity-dune", path: "/en", identity: "dune", logo: "gate" },
+  { name: "identity-oasis", path: "/en", identity: "oasis", logo: "equilibrium" },
+  { name: "identity-signal", path: "/ar", identity: "signal", logo: "lastword" },
+
+  // — the presentation studio
+  { name: "studio-panel", path: "/en/studio", do: [["click", "button[aria-haspopup='dialog']"]] },
+  { name: "studio-logo", path: "/en/studio/logo", at: $("#gate"), dy: -110 },
+  { name: "studio-logos", path: "/en/studio/logo", at: $('a[href="#resolve"]'), dy: -330 },
+  { name: "studio-identity", path: "/en/studio/identity", at: $("#dune"), dy: -100 },
+  { name: "studio-plan", path: "/en/studio/plan", at: $("main aside"), dy: -330 },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -95,17 +86,22 @@ let failed = 0;
 try {
   for (const shot of SHOTS) {
     if (only && !only.includes(shot.name)) continue;
-    const device = shot.phone ? PHONE : DESKTOP;
+    const device = DESKTOP;
     const page = await browser.newPage();
     try {
       await page.setViewport(device.viewport);
-      // the visitor's saved theme, and "the opening logo animation has already played"
-      await page.evaluateOnNewDocument((theme) => {
-        try {
-          localStorage.setItem("theme", theme);
-          sessionStorage.setItem("intro", "1");
-        } catch {}
-      }, shot.theme ?? "light");
+      // the identity and logo chosen in the studio, and "the opening curtain has already played"
+      await page.evaluateOnNewDocument(
+        (identity, logo) => {
+          try {
+            localStorage.setItem("lr-identity", identity);
+            localStorage.setItem("lr-logo", logo);
+            sessionStorage.setItem("intro", "1");
+          } catch {}
+        },
+        shot.identity ?? "tide",
+        shot.logo ?? "resolve",
+      );
       await page.goto(base + shot.path, { waitUntil: "networkidle2", timeout: 90000 });
       await page.evaluate(() => document.fonts.ready);
 

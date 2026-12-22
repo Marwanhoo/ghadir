@@ -1,4 +1,4 @@
-// Fast health sweep (no screenshots): loads every page in both languages, scrolls through it and reports
+// Fast health sweep (no screenshots): loads every page in the three languages, scrolls through it and reports
 // console errors, horizontal overflow and anything a reveal animation left hidden.
 //   node scripts/qa-health.mjs <baseUrl> [--mobile]
 import puppeteer from "puppeteer-core";
@@ -13,9 +13,9 @@ const profile = path.join(root, ".qa", "chrome-profile");
 fs.mkdirSync(profile, { recursive: true });
 
 const pages = [
-  "", "/about", "/profile", "/expertise", "/expertise/corporate", "/expertise/dispute-resolution", "/team", "/clients",
-  "/insights", "/insights/setting-up-a-company-in-dubai", "/careers", "/contact", "/offices", "/network/uae",
-  "/network/india", "/business-setup", "/privacy-policy", "/terms", "/legal-notice",
+  "", "/services", "/services/company-formation", "/services/disputes-arbitration", "/book", "/book?dept=technology-ip-data",
+  "/about", "/insights", "/insights/mainland-or-free-zone", "/contact", "/studio", "/studio/logo", "/studio/identity",
+  "/studio/plan", "/studio/ideas",
 ];
 
 const browser = await puppeteer.launch({
@@ -36,7 +36,7 @@ try {
   let errors = [];
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message.slice(0, 200)));
   page.on("console", (m) => m.type() === "error" && errors.push("console: " + m.text().slice(0, 200)));
-  for (const locale of ["en", "ar"]) {
+  for (const locale of ["en", "ar", "fr"]) {
     for (const p of pages) {
       errors = [];
       const url = `${base}/${locale}${p}`;
@@ -63,7 +63,7 @@ try {
       }
     }
   }
-  console.log(`${mobile ? "mobile" : "desktop"}: ${pages.length * 2} pages checked, ${problems} with problems`);
+  console.log(`${mobile ? "mobile" : "desktop"}: ${pages.length * 3} pages checked, ${problems} with problems`);
 } finally {
   await browser.close();
 }

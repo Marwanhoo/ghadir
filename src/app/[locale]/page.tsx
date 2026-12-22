@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { JsonLd, PageShell } from "@/components/layout/Chrome";
-import { CoverUnder } from "@/components/motion/StickyLayer";
-import { Hero } from "@/components/sections/Hero";
+import { PageShell } from "@/components/layout/Chrome";
+import { Hero } from "@/components/home/Hero";
 import {
-  CtaBand,
-  EngagementSection,
-  FaqSection,
-  FounderSection,
-  IntroSection,
-  NetworkSection,
+  AppSection,
+  ClosingSection,
+  DepartmentsSection,
+  EmiratesSection,
+  HowSection,
+  InsightsSection,
+  NumbersBand,
   PartnersSection,
-  PracticeSection,
-  ReviewsSection,
-  SetupSection,
-  WhySection,
-} from "@/components/sections/Home";
+  StatementSection,
+} from "@/components/home/Sections";
+import { getDepartments } from "@/content/departments";
+import { photos } from "@/content/photos";
+import { routes } from "@/content/site";
 import { getI18n } from "@/lib/dictionaries";
-import { faqJsonLd, pageMetadata } from "@/lib/seo";
+import { href } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
@@ -25,26 +26,30 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const { locale, t } = await getI18n();
+  const departments = getDepartments(locale).map((d) => ({ slug: d.slug, title: d.title, glyph: d.glyph }));
   return (
     <PageShell>
-      {/* the hero stays put while the first section slides over it, then both scroll away together */}
-      <div className="relative">
-        <CoverUnder>
-          <Hero locale={locale} t={t} />
-        </CoverUnder>
-        <IntroSection locale={locale} t={t} />
-      </div>
-      <PracticeSection locale={locale} t={t} />
-      <WhySection locale={locale} t={t} />
-      <SetupSection locale={locale} t={t} sheet />
-      <FounderSection locale={locale} t={t} />
-      <ReviewsSection locale={locale} t={t} />
-      <NetworkSection locale={locale} t={t} />
+      <Hero
+        locale={locale}
+        copy={{ ...t.hero, today: t.book.time.today }}
+        gate={t.gate}
+        finder={{ ...t.finder, book: t.cta.bookShort }}
+        departments={departments}
+        bookPath={href(locale, routes.book)}
+        pictures={{
+          centre: photos["dubai-marina"].src,
+          sides: [photos["fujairah-fort"].src, photos["mosque-arches"].src, photos["dubai-metro"].src, photos["dunes"].src],
+        }}
+      />
+      <StatementSection t={t} />
+      <DepartmentsSection locale={locale} t={t} />
+      <HowSection locale={locale} t={t} />
+      <EmiratesSection locale={locale} t={t} />
+      <NumbersBand t={t} />
+      <AppSection t={t} />
       <PartnersSection t={t} />
-      <EngagementSection t={t} />
-      <FaqSection t={t} />
-      <CtaBand locale={locale} t={t} />
-      <JsonLd data={faqJsonLd(t.faq)} />
+      <InsightsSection locale={locale} t={t} />
+      <ClosingSection locale={locale} t={t} />
     </PageShell>
   );
 }
