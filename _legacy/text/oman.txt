@@ -1,0 +1,107 @@
+=====TEXT=====
+Oman - Lex Resolvo Skip to content 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Company Profile 
+[H2] Welcome to LEX RESOLVO 
+[H2] Where trust meets legal resolution 
+Oman 
+[H5] Oman 
+[H5] UK 
+[H5] KSA 
+[H5] Kuwait 
+[H5] Qatar 
+[H5] Egypt 
+[H5] UAE 
+[H5] Bahrain 
+[H5] India 
+[H2] About Oman 
+Oman’s commitment to economic diversification and investment-friendly policies makes it an attractive destination for businesses looking to establish a presence in the Middle East. Our firm’s expertise in Omani law and regulations enables us to provide comprehensive legal support to clients across various industries. From corporate structuring to regulatory compliance, our dedicated team offers strategic advice and practical solutions to facilitate your business objectives in Oman. 
+[H2] Contact Us 
+If you are in need of expert legal 
+advice or representation, 
+We
+encourage you to reach out to Lex 
+Resolve Consultancy teams. Our 
+dedicated professionals stand ready 
+to promptly assist you with all your 
+legal needs, ensuring a guaranteed 
+level of satisfaction and excellence. 
+Contact us now to benefit from the 
+assistance of a seasoned expert. 
+<input name=post_id type=hidden placeholder=None>
+<input name=form_id type=hidden placeholder=None>
+<input name=referer_title type=hidden placeholder=None>
+<input name=queried_id type=hidden placeholder=None>
+Your Name 
+<input name=form_fields[name] type=text placeholder=Your Name>
+Your Email 
+<input name=form_fields[email] type=email placeholder=Your Email>
+Country Code 
+Phone Number 
+<input name=form_fields[field_eNN] type=tel placeholder=Phone Number>
+Message 
+<textarea name=form_fields[field_ffdbff2] type=None placeholder=Message>
+Submit 
+International Affiliates & Background 
+[H5] UK 
+[H5] Headquarter United Arab Emirates 
+[H5] KSA 
+[H5] Kuwait 
+[H5] Qatar 
+[H5] Egypt 
+[H5] Oman 
+[H5] Bahrain 
+[H5] India 
+Banking Partners 
+[H3] Banking Partners 
+Our Partners 
+Where Trust Meets Legal Resolution 
+[H6] Our Offices 
+Dubai, Abu Dhabi and Fujairah 
+[H6] Main Address 
+Fujairah Creative Tower, 
+P.O Box 4422, Fujairah 
+[H6] Get in touch 
+Email: info@lex-resolvo.com 
+Phone: +971 52 391 0184 
+[H6] Quick Links 
+About Us 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact Us 
+[H6] Social Links 
+<input name=post_id type=hidden placeholder=None>
+<input name=form_id type=hidden placeholder=None>
+<input name=referer_title type=hidden placeholder=None>
+<input name=queried_id type=hidden placeholder=None>
+Email 
+<input name=form_fields[email] type=email placeholder=Your email address>
+Subscribe 
+By signing up to our newsletter you agree to our Legal Notice . 
+Lex Resolvo © 2026 All rights reserved. 
+Privacy Policy 
+Terms and Condition 
+Legal Notice 
+info@lex-resolvo.com +971 52 391 0184 WhatsApp 
+

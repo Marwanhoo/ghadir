@@ -1,0 +1,70 @@
+=====TEXT=====
+Terms and Condition - Lex Resolvo Skip to content 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Company Profile 
+[H2] Welcome to LEX RESOLVO 
+[H2] Where trust meets legal resolution 
+[H1] Terms and Condition 
+International Affiliates & Background 
+[H5] UK 
+[H5] Headquarter United Arab Emirates 
+[H5] KSA 
+[H5] Kuwait 
+[H5] Qatar 
+[H5] Egypt 
+[H5] Oman 
+[H5] Bahrain 
+[H5] India 
+Banking Partners 
+[H3] Banking Partners 
+Our Partners 
+Where Trust Meets Legal Resolution 
+[H6] Our Offices 
+Dubai, Abu Dhabi and Fujairah 
+[H6] Main Address 
+Fujairah Creative Tower, 
+P.O Box 4422, Fujairah 
+[H6] Get in touch 
+Email: info@lex-resolvo.com 
+Phone: +971 52 391 0184 
+[H6] Quick Links 
+About Us 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact Us 
+[H6] Social Links 
+<input name=post_id type=hidden placeholder=None>
+<input name=form_id type=hidden placeholder=None>
+<input name=referer_title type=hidden placeholder=None>
+<input name=queried_id type=hidden placeholder=None>
+Email 
+<input name=form_fields[email] type=email placeholder=Your email address>
+Subscribe 
+By signing up to our newsletter you agree to our Legal Notice . 
+Lex Resolvo © 2026 All rights reserved. 
+Privacy Policy 
+Terms and Condition 
+Legal Notice 
+info@lex-resolvo.com +971 52 391 0184 WhatsApp 
+

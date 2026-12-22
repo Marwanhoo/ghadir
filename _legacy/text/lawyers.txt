@@ -1,0 +1,89 @@
+=====TEXT=====
+Lawyers - Lex Resolvo Skip to content 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Company Profile 
+[H2] Welcome to LEX RESOLVO 
+[H2] Where trust meets legal resolution 
+[H2] Mustafa Mahmoud 
+[H2] Founder and CEO 
+Mustafa brings extensive expertise in various legal domains, including corporate and commercial law, litigation, consulting, investment, capital markets, banking and finance, tax laws, public sectors, and regulatory advice. 
+Specializing in corporate, commercial, litigation, arbitration, and intellectual property (IP) matters, Mustafa founded Lex Resolvo after serving as the lead and compliance region and in-house counsel for the GCC & Middle East at some of the world’s top-ranked consulting firms. His role included managing portfolios for substantial organizations with budgets surpassing those of entire countries. As the public sector lead for all business lines within the organization, he gained invaluable experience. Mustafa possesses both local and international experience in law firms within the region. He has been instrumental in handling significant transactions for mergers and acquisitions, each amounting to billions. Successfully closing numerous highly sensitive litigation cases, he has drafted and reviewed over 50,000 agreements and treaties involving projects with both private and public sectors. Mustafa has successfully led and negotiated high-value agreements with the presidential office in the UAE. 
+His professional background also includes serving as legal counsel for one of the largest companies specializing in trading gold, jewellery, and diamonds, with over 400 shops globally. 
+Mustafa earned his LLB from Al Sadat University in 2013 and has been an active member of the Egyptian Bar Association since 2014. He holds a master’s degree in International Legal and Commercial Transactions and Logistics from the Arab Academy for Science and Technology and Maritime Transport (AAST). His thesis focused on “The Fair and Equitable Treatment Definition, Standards, and Effect in International Investment Law.” 
+In addition to a diploma from the American University of Cairo (AUC) in Legal Translation, Mustafa completed the Foundation Certification in Translation and Interpreting. He also holds a Professional Diploma in Legal and UN Translation. 
+Fluent in both Arabic and English, Mustafa brings a wealth of experience and knowledge to Lex Resolvo. 
+[H3] Name 
+Designation 
+Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries 
+[H3] Name 
+Designation 
+Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries 
+[H3] Name 
+Designation 
+Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries 
+[H3] Name 
+Designation 
+Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries 
+International Affiliates & Background 
+[H5] UK 
+[H5] Headquarter United Arab Emirates 
+[H5] KSA 
+[H5] Kuwait 
+[H5] Qatar 
+[H5] Egypt 
+[H5] Oman 
+[H5] Bahrain 
+[H5] India 
+Banking Partners 
+[H3] Banking Partners 
+Our Partners 
+Where Trust Meets Legal Resolution 
+[H6] Our Offices 
+Dubai, Abu Dhabi and Fujairah 
+[H6] Main Address 
+Fujairah Creative Tower, 
+P.O Box 4422, Fujairah 
+[H6] Get in touch 
+Email: info@lex-resolvo.com 
+Phone: +971 52 391 0184 
+[H6] Quick Links 
+About Us 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact Us 
+[H6] Social Links 
+<input name=post_id type=hidden placeholder=None>
+<input name=form_id type=hidden placeholder=None>
+<input name=referer_title type=hidden placeholder=None>
+<input name=queried_id type=hidden placeholder=None>
+Email 
+<input name=form_fields[email] type=email placeholder=Your email address>
+Subscribe 
+By signing up to our newsletter you agree to our Legal Notice . 
+Lex Resolvo © 2026 All rights reserved. 
+Privacy Policy 
+Terms and Condition 
+Legal Notice 
+info@lex-resolvo.com +971 52 391 0184 WhatsApp 
+

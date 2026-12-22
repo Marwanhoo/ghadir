@@ -1,0 +1,233 @@
+=====TEXT=====
+Legal Consultant Dubai & UAE | Lex Resolvo Skip to content 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Company Profile 
+[H2] Welcome to LEX RESOLVO 
+[H2] Where trust meets legal resolution 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Home 
+About us 
+Our Company 
+Our Clients 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact us 
+Our Offices 
+Company Profile 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where Trust Meets Legal Resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H2] Where trust meets legal resolution 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services in the UAE, helping individuals and businesses navigate legal matters, understand their options, and make informed decisions. 
+Explore more 
+[H1] Legal Consultancy & Business Advisory in Dubai, UAE 
+One-to-one Consultation with Business Setup Advisor 
+Selecting the Right Jurisdiction 
+Applying for Trade License 
+Initiating Visa and Emirates ID Applications 
+Opening a Corporate Bank Account 
+One-to-one Consultation with Business Setup Advisor 
+1 Free Consultation with Business Setup Advisor 
+Arrange a face-to-face meeting or a Zoom call with one of our advisors. We recommend having a basic understanding of your business activity, the number of shareholders, your target customers, and office space requirements. Even if you need assistance, our team is ready to support you in finalizing your business plan. 
+Selecting the Right Jurisdiction 
+2 Selecting the Right Jurisdiction 
+We will assist you in selecting the right jurisdiction for your company, tailored to your unique needs and target market. You can establish your business in the UAE Mainland for maximum operational flexibility, leverage the benefits of a Free Zone setup if you specialize in a specific industry or seek cost-effective solutions, or consider an offshore setup to take advantage of the UAE’s thriving business environment from anywhere in the world. 
+Applying for Trade License 
+3 Applying for Trade License 
+Prepare all your registration documents, including your Application Form, Memorandum of Association, Certificate of Incorporation, Bank and Residency Statements, and more. Requirements differ depending on the license type and jurisdiction, so our team will gladly assist you throughout the process. 
+Initiating Visa and Emirates ID Applications 
+4 Initiating Visa and Emirates ID Applications 
+Before relocating to the UAE, it is essential to apply for the necessary visas for yourself, your employees, and any dependents, if required. The specific visa options and the availability of visas for your staff and dependents will depend on the jurisdiction you have selected for your business. Our team will guide you through the visa application process and provide relevant information and support to ensure a smooth and successful transition to the UAE. 
+Opening a Corporate Bank Account 
+5 Opening a Corporate Bank Account 
+A corporate bank account is necessary to conduct business in the UAE. You can choose from several national, international, and digital banks, depending on your financial requirements. Our team of experts will help you determine the best bank for your needs and prepare the requirements for submission to the bank. 
+[H3] Business Activity 
+[H3] Jurisdiction 
+[H3] Owners 
+[H3] Visa 
+[H3] Office Space 
+[H3] Business Name 
+[H3] Contact Details 
+[H2] Which Business activity are you looking for? 
+[H2] This business calculator helps us to streamline legal professionals' financial analysis and decision-making processes 
+<input name=post_id type=hidden placeholder=None>
+<input name=form_id type=hidden placeholder=None>
+<input name=referer_title type=hidden placeholder=None>
+<input name=queried_id type=hidden placeholder=None>
+Which Business activity are you looking for? 
+<select name=form_fields[field_2effee0] type=None placeholder=None>Select a business activity Advertising Architecture Business Consultancy Design Services E-Commerce Event Management Fashion Design Consultancy Food & Beverage Trading General Trading Human Resources Consultancy Interior Design IT Consultancy Lifestyle Consultancy Management Consultancy Marketing Services Media Services Online Education Other Photography Services Production Project Management Consultancy Public Relations Publishing Recruitment Consultancy Software Development Management Sports Management Tax Consultancy Training Services Video Services Wholesale of Household Goods 
+Select Jurisdiction 
+<input name=form_fields[field_7e26c5e] type=radio placeholder=None>
+Dubai Mainland 
+<input name=form_fields[field_7e26c5e] type=radio placeholder=None>
+Free Zone 
+<input name=form_fields[field_7e26c5e] type=radio placeholder=None>
+Not Sure 
+How Many Owners will be involved? 
+<input name=form_fields[field_139f05d] type=radio placeholder=None>
+Single 
+<input name=form_fields[field_139f05d] type=radio placeholder=None>
+Multiple 
+<input name=form_fields[field_139f05d] type=radio placeholder=None>
+Not Sure 
+Will you require Visa(s)? 
+<input name=form_fields[field_ee66207] type=radio placeholder=None>
+Yes 
+<input name=form_fields[field_ee66207] type=radio placeholder=None>
+No 
+Do you require an office Space? 
+<input name=form_fields[field_5ae4c4c] type=radio placeholder=None>
+Yes 
+<input name=form_fields[field_5ae4c4c] type=radio placeholder=None>
+No 
+<input name=form_fields[field_5ae4c4c] type=radio placeholder=None>
+Not Sure 
+Business Name 
+<input name=form_fields[field_268be27] type=text placeholder=Do you have a business name in mind?>
+Contact Details 
+<input name=form_fields[field_a4eaed8] type=text placeholder=Name>
+<input name=form_fields[field_9ef5129] type=email placeholder=Email>
+<input name=form_fields[field_2a66a64] type=text placeholder=Phone Number>
+<input name=form_fields[field_2d191d3] type=text placeholder=Nationality>
+<input name=form_fields[field_3ec5d07] type=text placeholder=Message>
+Submit 
+Our Services 
+[H2] Why Choose Us 
+Looking for a legal consultant in Dubai? Lex Resolvo provides legal consultancy and business advisory services to support individuals and businesses across the UAE. From legal guidance to business setup assistance, we help clients understand their options and make informed decisions. 
+Efficient Administrative Support 
+To provide comprehensive administrative support services delivered by experienced professionals, ensuring the smooth functioning of clients' legal affairs. 
+Cost-Effective High-Quality Legal Support 
+To deliver high-quality legal services at a competitive cost, offering clients excellent value for their investment in legal representation. 
+Client-Centric Legal Care 
+To prioritize clients' legal well-being, instilling confidence that their legal matters are in capable and caring hands, fostering long-term client relationships. 
+Quickest Legal Support with High Performance 
+To guarantee prompt and efficient legal support, maintaining a high-performance standard to meet and exceed client expectations for timely resolution. 
+24/7 Lawyer Availability 
+To ensure lawyers are available round-the-clock, offering clients accessibility and responsiveness, addressing any legal queries or concerns promptly. 
+Free Legal Consultation and Tailored Planning 
+To offer a free legal consultation, understanding clients' needs, setting up a personalized legal plan, and guiding them through a journey of complete achievement to meet their expectations. 
+Integrated Networking Approach 
+To encourage clients to leverage the law firm's extensive network as their own, providing access to valuable connections and resources for mutual growth and success. 
+International Reach through Partnerships & Associations 
+To extend legal support beyond geographical boundaries by leveraging our international partnerships and associations, ensuring clients receive comprehensive assistance wherever their business is located. 
+Risk-Free Business Growth 
+To safeguard clients' businesses by proactively identifying and mitigating legal risks, facilitating their growth journey with confidence and legal protection. 
+Confidential and Secure Legal Services 
+To maintain the utmost confidentiality and security in all legal matters, instilling trust in clients that their sensitive information is handled with the highest degree of privacy 
+[H2] Client Reviews 
+“ 
+15-minute advice session on real property related issues The lawyer was knowledgeable and very detailed and clear on his responses. It was a helpful call 
+Sep 28, 2026 
+“ 
+UAE employment contract review + One-hour advice session Mustafa was incredibly helpful, quick to review and answered all of my questions and giving me confidence to move ahead with the right legal basis behind me - thank you! 
+Aug 27, 2026 
+“ 
+UAE employment contract review + One-hour advice session Mustafa demonstrated exceptional professionalism and expertise. He took the time to explain every aspect of my case in clear terms and answered all my questions promptly. I appreciated his honesty, dedication, and genuine concern for my best interests. I highly recommend him to anyone seeking reliable and effective legal advice. 
+Aug 8, 2026 
+“ 
+UAE employment contract review + One-hour advice session Mustafa was fantastic to work with. Very thorough, sharp, and easy to talk to. He explained complex terms in plain language without unnecessary legalese, which made me feel totally confident moving forward. 
+Jul 27, 2026 
+“ 
+Checking for court cases filed against a person in the UAE Attorney Mustafa Mahmoud is highly qualified, very patient and helpful. Highly recommended. 
+Jul 17, 2026 
+International Affiliates & Background 
+[H5] UK 
+[H5] Headquarter United Arab Emirates 
+[H5] KSA 
+[H5] Kuwait 
+[H5] Qatar 
+[H5] Egypt 
+[H5] Oman 
+[H5] Bahrain 
+[H5] India 
+Banking Partners 
+[H3] Banking Partners 
+Our Partners 
+Where Trust Meets Legal Resolution 
+[H6] Our Offices 
+Dubai, Abu Dhabi and Fujairah 
+[H6] Main Address 
+Fujairah Creative Tower, 
+P.O Box 4422, Fujairah 
+[H6] Get in touch 
+Email: info@lex-resolvo.com 
+Phone: +971 52 391 0184 
+[H6] Quick Links 
+About Us 
+Our Expertise 
+Lawyers 
+Articles 
+Careers 
+Contact Us 
+[H6] Social Links 
+<input name=post_id type=hidden placeholder=None>
+<input name=form_id type=hidden placeholder=None>
+<input name=referer_title type=hidden placeholder=None>
+<input name=queried_id type=hidden placeholder=None>
+Email 
+<input name=form_fields[email] type=email placeholder=Your email address>
+Subscribe 
+By signing up to our newsletter you agree to our Legal Notice . 
+Lex Resolvo © 2026 All rights reserved. 
+Privacy Policy 
+Terms and Condition 
+Legal Notice 
+info@lex-resolvo.com +971 52 391 0184 WhatsApp 
+
